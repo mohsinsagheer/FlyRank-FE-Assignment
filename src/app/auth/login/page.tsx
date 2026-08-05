@@ -1,0 +1,86 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import Container from '@/components/ui/Container';
+import { Card, CardContent } from '@/components/ui/Card';
+import Button from '@/components/ui/Button';
+
+export default function LoginPage() {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
+    await new Promise((r) => setTimeout(r, 1000));
+    setLoading(false);
+    setError('Authentication placeholder (Phase 3).');
+  }
+
+  return (
+    <div className="section flex items-center justify-center min-h-[70vh]">
+      <Container size="sm">
+        <div className="text-center mb-8">
+          <Link to="/" className="inline-flex items-center gap-2 text-2xl font-bold no-underline text-foreground hover:text-primary-600 mb-6">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-hero-gradient text-white font-black">S</span>
+            <span className="gradient-text">ShopAI</span>
+          </Link>
+          <h1 className="text-2xl font-bold text-foreground">Welcome back</h1>
+          <p className="text-muted-foreground mt-1.5">Sign in to your account</p>
+        </div>
+
+        <Card className="shadow-lg">
+          <CardContent>
+            {error && (
+              <div role="alert" className="mb-5 rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-700 flex items-start gap-2">
+                <span aria-hidden>⚠️</span>
+                <span>{error}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
+              <div>
+                <label htmlFor="login-email" className="block text-sm font-medium text-foreground mb-1.5">
+                  Email address
+                </label>
+                <input
+                  id="login-email"
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                  className="w-full h-10 px-3 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition"
+                />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label htmlFor="login-password" className="text-sm font-medium text-foreground">
+                    Password
+                  </label>
+                </div>
+                <input
+                  id="login-password"
+                  type="password"
+                  required
+                  placeholder="••••••••"
+                  className="w-full h-10 px-3 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition"
+                />
+              </div>
+
+              <Button type="submit" size="lg" className="w-full mt-1" loading={loading}>
+                {loading ? 'Signing in…' : 'Sign in'}
+              </Button>
+            </form>
+
+            <p className="text-center text-sm text-muted-foreground mt-6">
+              Don't have an account?{' '}
+              <Link to="/auth/register" className="text-primary-600 hover:text-primary-700 font-medium no-underline">
+                Sign up
+              </Link>
+            </p>
+          </CardContent>
+        </Card>
+      </Container>
+    </div>
+  );
+}
